@@ -66,9 +66,9 @@ final class HitoashiUITests: XCTestCase {
     func testSettingsShowsTheCopyright() throws {
         let app = launch(scene: "settings")
         let copyright = app.staticTexts["settings.copyright"]
-        XCTAssertTrue(app.switches["settings.demo"].waitForExistence(timeout: 10))
-        // 設定のいちばん下にあるので、見えるまで送る
-        for _ in 0..<6 where !copyright.exists {
+        XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
+        // 設定のいちばん下にあるので、見えるまで送る（リストは画面の外の行を作らない）
+        for _ in 0..<8 where !copyright.exists {
             app.swipeUp()
         }
         XCTAssertTrue(copyright.waitForExistence(timeout: 5))
