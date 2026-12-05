@@ -61,4 +61,18 @@ final class HitoashiUITests: XCTestCase {
         app.buttons["paywall.close"].tap()
         XCTAssertFalse(app.buttons["paywall.start"].waitForExistence(timeout: 2))
     }
+
+    @MainActor
+    func testSettingsShowsTheCopyright() throws {
+        let app = launch(scene: "settings")
+        let copyright = app.staticTexts["settings.copyright"]
+        XCTAssertTrue(app.switches["settings.demo"].waitForExistence(timeout: 10))
+        // 設定のいちばん下にあるので、見えるまで送る
+        for _ in 0..<6 where !copyright.exists {
+            app.swipeUp()
+        }
+        XCTAssertTrue(copyright.waitForExistence(timeout: 5))
+        XCTAssertEqual(copyright.label, "© 2026 Takumi Muraishi")
+        XCTAssertTrue(app.staticTexts["settings.copyrightNotice"].exists)
+    }
 }
