@@ -66,13 +66,15 @@ final class HitoashiUITests: XCTestCase {
     func testSettingsShowsTheCopyright() throws {
         let app = launch(scene: "settings")
         let copyright = app.staticTexts["settings.copyright"]
+        let notice = app.staticTexts["settings.copyrightNotice"]
         XCTAssertTrue(app.navigationBars["設定"].waitForExistence(timeout: 10))
-        // 設定のいちばん下にあるので、見えるまで送る（リストは画面の外の行を作らない）
-        for _ in 0..<8 where !copyright.exists {
+        // 設定のいちばん下にあるので、両方が画面に見えるまで送る（exists は画面の外でも true になることがある）
+        for _ in 0..<8 where !(copyright.isHittable && notice.isHittable) {
             app.swipeUp()
         }
         XCTAssertTrue(copyright.waitForExistence(timeout: 5))
+        XCTAssertTrue(copyright.isHittable)
+        XCTAssertTrue(notice.isHittable)
         XCTAssertEqual(copyright.label, "© 2026 Takumi Muraishi")
-        XCTAssertTrue(app.staticTexts["settings.copyrightNotice"].exists)
     }
 }
