@@ -3,6 +3,7 @@
 //  Hitoashi
 //
 //  設定（仕様書 §4-5）。OS 標準のリストをそのまま使う。
+//  いちばん下に、このアプリの著作権表示を出す。
 //
 
 import HitoashiKit
@@ -295,7 +296,24 @@ private struct AboutSection: View {
         } header: {
             Text("このアプリについて")
         } footer: {
-            Text("予定の題名・メモ・参加者は、この端末から出ません。場所の名前と位置だけを、天気と地図を調べるために Apple に送ります。")
+            VStack(alignment: .leading, spacing: 16) {
+                Text("予定の題名・メモ・参加者は、この端末から出ません。場所の名前と位置だけを、天気と地図を調べるために Apple に送ります。")
+                CopyrightNotice()
+            }
+        }
+    }
+}
+
+/// このアプリの著作権表示。設定のいちばん下（「このアプリについて」の footer）に出す
+private struct CopyrightNotice: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            // 決まった書き方なので訳さない
+            Text(verbatim: AppCopyright.notice)
+                .fontWeight(.semibold)
+                .accessibilityIdentifier("settings.copyright")
+            Text("このアプリのプログラム・デザイン・文章は、著作権で保護されています。許可なく複製・改変・再配布することはできません。")
+                .accessibilityIdentifier("settings.copyrightNotice")
         }
     }
 }
